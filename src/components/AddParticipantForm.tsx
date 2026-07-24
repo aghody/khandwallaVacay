@@ -3,12 +3,12 @@
 import { useRef } from 'react';
 import { addParticipant } from '@/actions/trip';
 
-export function AddParticipantForm({ viewToken }: { viewToken: string }) {
+export function AddParticipantForm({ manageToken }: { manageToken: string }) {
   const ref = useRef<HTMLInputElement>(null);
   return (
     <form
       action={async (fd: FormData) => {
-        await addParticipant(viewToken, String(fd.get('displayName') ?? ''));
+        await addParticipant(manageToken, String(fd.get('displayName') ?? ''));
         if (ref.current) ref.current.value = '';
       }}
       className="flex gap-2"

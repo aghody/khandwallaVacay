@@ -15,6 +15,7 @@ model Trip {
   windowEnd          DateTime      @db.Date
   targetLengthNights Int           @default(7)
   viewToken          String        @unique
+  manageToken        String        @unique
   createdAt          DateTime      @default(now())
   participants       Participant[]
 }

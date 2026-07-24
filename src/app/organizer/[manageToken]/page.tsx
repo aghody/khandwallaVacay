@@ -7,10 +7,10 @@ import { CopyLink } from '@/components/CopyLink';
 export default async function OrganizerPage({
   params,
 }: {
-  params: { viewToken: string };
+  params: { manageToken: string };
 }) {
   const trip = await prisma.trip.findUnique({
-    where: { viewToken: params.viewToken },
+    where: { manageToken: params.manageToken },
     include: { participants: { orderBy: { createdAt: 'asc' } } },
   });
 
@@ -40,7 +40,7 @@ export default async function OrganizerPage({
         ))}
       </ul>
 
-      <AddParticipantForm viewToken={trip.viewToken} />
+      <AddParticipantForm manageToken={trip.manageToken} />
       <p className="mt-2 text-sm text-gray-500">
         Add each household, copy their private link, and text it to them.
       </p>
