@@ -2,7 +2,7 @@
 
 - **Date:** 2026-07-24
 - **Status:** Approved (design), pending implementation plan
-- **Working title:** Roost (rename freely)
+- **Working title:** Khandwalla Vacay 2027 (rename freely)
 
 ## Purpose
 
@@ -56,7 +56,7 @@ A "participant" is simply a named entry. Granularity is the organizer's choice;
 for a family trip this is typically **one entry per household** ("The Smiths",
 "Grandma & Grandpa", "Aunt Jo") because a household is free/not-free together.
 This keeps the list short and means children don't need their own links.
-*(Confirmed judgment call.)*
+_(Confirmed judgment call.)_
 
 ## Data Model (Prisma / Postgres)
 
@@ -98,7 +98,7 @@ comments) are added alongside without modifying these.
   "I'm available" block. Add as many blocks as desired. Tap a block to remove it.
 - Large touch targets; works on any phone or computer; no horizontal scrolling.
 - **Single tier only** in v1: ranges mean simply "available." No Yes/Maybe/No or
-  preferred/possible distinction (deferred). *(Confirmed judgment call.)*
+  preferred/possible distinction (deferred). _(Confirmed judgment call.)_
 
 ## Results Dashboard (the payoff)
 
@@ -109,7 +109,7 @@ comments) are added alongside without modifying these.
   day in the window. Rank candidate windows by the number of participants
   **fully available for the entire window**, with a tiebreaker on partial
   coverage (participant available for part of the window). Default length **7
-  nights**, adjustable via a slider on the dashboard. *(Confirmed judgment call.)*
+  nights**, adjustable via a slider on the dashboard. _(Confirmed judgment call.)_
   - Example output: "🥇 Jul 10–17 — 9 of 11 available (missing: The Smiths,
     Aunt Jo)."
 - **Response tracking:** show who is still missing from each top window and who
@@ -152,4 +152,7 @@ Computed server-side from the stored ranges.
 - Later phases: destination voting, budget, headcount & rooms, discussion.
 - Possible v1.1 additions: a "preferred" second tier for ranges; timezone/date
   boundary handling; organizer editing of participant entries.
+
+```
+
 ```
