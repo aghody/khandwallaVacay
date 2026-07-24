@@ -10,6 +10,13 @@ interface ExistingRange {
   end: ISODate;
 }
 
+const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+
+function weekdayIndex(d: ISODate): number {
+  const [y, m, day] = d.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, day)).getUTCDay();
+}
+
 export function CalendarRangePicker({
   editToken,
   windowStart,
@@ -55,6 +62,14 @@ export function CalendarRangePicker({
         <div key={month}>
           <h3 className="mb-2 font-semibold">{month}</h3>
           <div className="grid grid-cols-7 gap-1">
+            {WEEKDAYS.map((w, i) => (
+              <div key={i} className="text-center text-xs font-medium text-gray-400">
+                {w}
+              </div>
+            ))}
+            {Array.from({ length: weekdayIndex(monthDays[0]) }).map((_, i) => (
+              <div key={`pad-${i}`} />
+            ))}
             {monthDays.map((d) => {
               const on = coveredByExisting(d);
               const isPending = d === pendingStart;

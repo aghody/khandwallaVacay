@@ -1,5 +1,12 @@
 import type { DayCount } from '@/lib/ranking';
 
+const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+
+function weekdayIndex(date: string): number {
+  const [y, m, d] = date.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+}
+
 function shade(count: number, max: number): string {
   if (count === 0 || max === 0) return 'bg-gray-100';
   const ratio = count / max;
@@ -24,6 +31,14 @@ export function Heatmap({ counts }: { counts: DayCount[] }) {
         <div key={month}>
           <h3 className="mb-2 font-semibold">{month}</h3>
           <div className="grid grid-cols-7 gap-1">
+            {WEEKDAYS.map((w, i) => (
+              <div key={i} className="text-center text-xs font-medium text-gray-400">
+                {w}
+              </div>
+            ))}
+            {Array.from({ length: weekdayIndex(days[0].date) }).map((_, i) => (
+              <div key={`pad-${i}`} />
+            ))}
             {days.map((c) => (
               <div
                 key={c.date}
