@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Trip {
+  id                 String        @id @default(cuid())
+  name               String
+  windowStart        DateTime      @db.Date
+  windowEnd          DateTime      @db.Date
+  targetLengthNights Int           @default(7)
+  viewToken          String        @unique
+  createdAt          DateTime      @default(now())
+  participants       Participant[]
+}
+
+model Participant {
+  id          String              @id @default(cuid())
+  tripId      String
+  trip        Trip                @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  displayName String
+  editToken   String              @unique
+  createdAt   DateTime            @default(now())
+  ranges      AvailabilityRange[]
+}
+
+model AvailabilityRange {
+  id            String      @id @default(cuid())
+  participantId String
+  participant   Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  startDate     DateTime    @db.Date
+  endDate       DateTime    @db.Date
+  createdAt     DateTime    @default(now())
+}
